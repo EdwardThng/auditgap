@@ -1,4 +1,4 @@
-# AuditGap: layered oversight of revenue leakage
+<h1><img src="brand/auditgap-logo.svg" alt="AuditGap logo" height="44" align="top"> AuditGap: layered oversight of revenue leakage</h1>
 
 > **A summary-reading screen lets $31,225 of $32,407 in policy-violating refunds leak past it.
 > Investigating everything recovers 73% of leaked dollars, at $1,215 recovered per $1 spent on oversight.**
