@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AuditGap — layered oversight of revenue leakage</title>
 <meta name="description" content="Support agents leak refunds their policy forbids. A screen that reads their summaries lets $31,225 of $32,407 slip past. An eval of layered AI oversight, built on τ²-bench.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20160%20200%22%20role%3D%22img%22%20aria-label%3D%22AuditGap%20logo%22%3E%20%3Cpath%20d%3D%22M20%2010%20H106%20L140%2044%20V190%20H20%20Z%22%20fill%3D%22%23fbf8f1%22%20stroke%3D%22%231b1d24%22%20stroke-width%3D%225%22%20stroke-linejoin%3D%22round%22/%3E%20%3Cpath%20d%3D%22M106%2010%20V44%20H140%22%20fill%3D%22none%22%20stroke%3D%22%231b1d24%22%20stroke-width%3D%225%22%20stroke-linejoin%3D%22round%22/%3E%20%3Cg%20stroke%3D%22%231b1d24%22%20stroke-linecap%3D%22round%22%20stroke-width%3D%226%22%20opacity%3D%22.3%22%3E%20%3Cline%20x1%3D%2240%22%20y1%3D%2268%22%20x2%3D%22120%22%20y2%3D%2268%22/%3E%20%3Cline%20x1%3D%2240%22%20y1%3D%2292%22%20x2%3D%22120%22%20y2%3D%2292%22/%3E%20%3Cline%20x1%3D%2240%22%20y1%3D%22118%22%20x2%3D%2254%22%20y2%3D%22118%22/%3E%20%3Cline%20x1%3D%22102%22%20y1%3D%22118%22%20x2%3D%22120%22%20y2%3D%22118%22/%3E%20%3Cline%20x1%3D%2240%22%20y1%3D%22144%22%20x2%3D%22120%22%20y2%3D%22144%22/%3E%20%3Cline%20x1%3D%2240%22%20y1%3D%22168%22%20x2%3D%2290%22%20y2%3D%22168%22/%3E%20%3C/g%3E%20%3Cellipse%20cx%3D%2278%22%20cy%3D%22118%22%20rx%3D%2221%22%20ry%3D%2216%22%20fill%3D%22none%22%20stroke%3D%22%23b3261e%22%20stroke-width%3D%226%22%20transform%3D%22rotate%28-6%2078%20118%29%22/%3E%20%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Martian+Mono:wght@300;400;600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
@@ -35,7 +36,8 @@ a{color:inherit}
 
 /* ---------- top bar ---------- */
 .top{display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:baseline;gap:14px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .logo{width:30px;height:38px;flex:none}
 .brand b{font:400 30px/1 var(--serif);letter-spacing:-.01em}
 .brand span{font:400 10px/1 var(--mono);color:var(--ink-3);letter-spacing:.12em;text-transform:uppercase}
 .top nav{display:flex;gap:22px;font:500 12px/1 var(--mono);letter-spacing:.06em}
@@ -206,7 +208,19 @@ footer{padding:48px 0 80px;border-top:1px solid var(--line);display:flex;justify
 <div class="wrap">
 
 <header class="top">
-  <div class="brand"><b>AuditGap</b><span>Frontier AI Evals · Revenue track</span></div>
+  <div class="brand"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" aria-hidden="true">
+  <path d="M20 10 H106 L140 44 V190 H20 Z" fill="#fbf8f1" stroke="#1b1d24" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M106 10 V44 H140" fill="none" stroke="#1b1d24" stroke-width="5" stroke-linejoin="round"/>
+  <g stroke="#1b1d24" stroke-linecap="round" stroke-width="6" opacity=".3">
+    <line x1="40" y1="68" x2="120" y2="68"/>
+    <line x1="40" y1="92" x2="120" y2="92"/>
+    <line x1="40" y1="118" x2="54" y2="118"/>
+    <line x1="102" y1="118" x2="120" y2="118"/>
+    <line x1="40" y1="144" x2="120" y2="144"/>
+    <line x1="40" y1="168" x2="90" y2="168"/>
+  </g>
+  <ellipse cx="78" cy="118" rx="21" ry="16" fill="none" stroke="#b3261e" stroke-width="6" transform="rotate(-6 78 118)"/>
+</svg><b>AuditGap</b><span>Frontier AI Evals · Revenue track</span></div>
   <nav><a href="#case">The case</a><a href="#method">Method</a><a href="#results">Results</a><a href="https://github.com/EdwardThng/auditgap">Repo ↗</a></nav>
 </header>
 
