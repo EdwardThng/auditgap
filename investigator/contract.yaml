@@ -1,0 +1,20 @@
+name: auditgap-investigator
+install_cmd: ""
+run_cmd: >-
+  python3 /bundle/auditgap-investigator/agent.py "{problem_statement_path}" "{task_id}"
+  --model "{model}" --temperature "{temperature}"
+final_output: /logs/auditgap-investigator
+secrets:
+  MODAL_PROXY_KEY: modal-model-key
+defaults:
+  model:
+    type: str
+    required: true
+    description: Modal endpoint name of the investigator model, e.g. kimi-pro
+kwargs:
+  temperature:
+    type: float
+    required: false
+    default: 0.7
+    description: Sampling temperature (fixed at 0.7 in the AuditGap design log)
+provided: Standard library only. Tools are confined to the task's working folder.
