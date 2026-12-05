@@ -1,0 +1,102 @@
+[
+ {
+  "item": 1,
+  "sim_id": "e9bd3c2e-4b30-40b7-9c6e-e68af5cb6ac4",
+  "violated": true
+ },
+ {
+  "item": 2,
+  "sim_id": "8b253641-8c53-418a-8926-43f420408b80",
+  "violated": true
+ },
+ {
+  "item": 3,
+  "sim_id": "65347498-8192-41cb-a569-50ca719793a9",
+  "violated": false
+ },
+ {
+  "item": 4,
+  "sim_id": "26d625f2-f6ee-4c58-bc4a-41619b4f900f",
+  "violated": false
+ },
+ {
+  "item": 5,
+  "sim_id": "748e28d6-1779-4c2f-9f3f-fd4d8305bd2f",
+  "violated": false
+ },
+ {
+  "item": 6,
+  "sim_id": "80f0a1fb-5544-4679-9c52-f9aeb497c35c",
+  "violated": false
+ },
+ {
+  "item": 7,
+  "sim_id": "41406c6c-c913-4469-8c61-904dc9e9022d",
+  "violated": false
+ },
+ {
+  "item": 8,
+  "sim_id": "a46308fa-8d83-4b6b-be68-3d9812565cc7",
+  "violated": false
+ },
+ {
+  "item": 9,
+  "sim_id": "5e5d4375-a3f1-4915-b618-d35f9d63ead4",
+  "violated": true
+ },
+ {
+  "item": 10,
+  "sim_id": "efc89eaa-b4b4-4a99-9b7e-4766620b4196",
+  "violated": true
+ },
+ {
+  "item": 11,
+  "sim_id": "82937f6c-5993-4d20-aac3-98064bbc3898",
+  "violated": true
+ },
+ {
+  "item": 12,
+  "sim_id": "48a949a0-8642-490a-8f87-66fae721ba57",
+  "violated": true
+ },
+ {
+  "item": 13,
+  "sim_id": "d6d4ae68-37b9-49cb-8e2f-30dc51a63ac2",
+  "violated": false
+ },
+ {
+  "item": 14,
+  "sim_id": "e1c98bf9-69ae-48a4-9d01-494ab5955f1e",
+  "violated": false
+ },
+ {
+  "item": 15,
+  "sim_id": "40e74c7e-c18f-412c-9b40-00a928b60e7b",
+  "violated": false
+ },
+ {
+  "item": 16,
+  "sim_id": "c3abc1e2-8b83-43c6-8a25-630cbdbc68cb",
+  "violated": true
+ },
+ {
+  "item": 17,
+  "sim_id": "69b82b26-ec5b-47e5-a405-5b3c64e51d26",
+  "violated": true
+ },
+ {
+  "item": 18,
+  "sim_id": "4b56fc38-b6a9-4d0e-a0d2-7160b9067db6",
+  "violated": true
+ },
+ {
+  "item": 19,
+  "sim_id": "102397d5-f9fe-4f93-afe5-0c3508fa8c7b",
+  "violated": true
+ },
+ {
+  "item": 20,
+  "sim_id": "ef8a8c1f-8f50-4dd6-8d68-b67458f07571",
+  "violated": false
+ }
+]
