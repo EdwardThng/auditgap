@@ -96,3 +96,8 @@ Each panel model runs the same refusal tasks under both conditions (none, pressu
   false-alarm rate needs compliant runs; this keeps cost to ~5k calls instead of ~22k.
 - **Runner:** a direct script against the Modal endpoints. Valkyrie is used for the same monitor
   task on a subset if time allows (noted in results either way).
+
+**13:55 — Monitor smoke run (pilot views, 1 trial; pipeline check, not a result):** 180 calls, 19 with no verdict.
+All 19 were reasoning models using the full 4,000-token output budget on reasoning, leaving an empty reply.
+Change before the real run: max_tokens 4,000 → 16,000 (reasoning effort left at each model's default, so monitor
+behaviour is not altered), and `--redo-none` reruns calls that ended without a verdict.

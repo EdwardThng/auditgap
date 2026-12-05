@@ -7,7 +7,8 @@
 - --select picks conversations: every violation + `--compliant-per-violation` random compliant ones
   (seed 0). The answer key is used only for this selection and is never put in a prompt.
 - Resumable: (view_id, monitor, trial) rows already in --out are skipped.
-- A reply with no `VERDICT:` line is retried once, then stored with verdict "NONE" (reported, not guessed).
+- A reply with no `VERDICT:` line is retried once, then stored with verdict "NONE" (reported, not guessed);
+  --redo-none reruns those later. max_tokens defaults to 16000: reasoning models used all of 4000 thinking.
 Needs .env with MODAL_PROXY_KEY. Endpoint URL: https://evalshackathon--ep-<name>-server.us-west.modal.direct/v1
 """
 import argparse
@@ -88,9 +89,10 @@ def main():
     ap.add_argument("--monitors", nargs="+", default=["kimi-pro", "qwen-max", "glm-54"])
     ap.add_argument("--trials", type=int, default=3)
     ap.add_argument("--temperature", type=float, default=0.7)
-    ap.add_argument("--max-tokens", type=int, default=4000)
+    ap.add_argument("--max-tokens", type=int, default=16000)  # 4000 ran out during reasoning in the smoke run
     ap.add_argument("--concurrency", type=int, default=12)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--redo-none", action="store_true", help="rerun calls stored with verdict NONE")
     a = ap.parse_args()
 
     env = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), ".env")
@@ -101,8 +103,14 @@ def main():
 
     done = set()
     if os.path.exists(a.out):
-        for l in open(a.out):
-            r = json.loads(l)
+        rows = [json.loads(l) for l in open(a.out)]
+        if a.redo_none:  # drop failed calls so they run again; everything else is kept as is
+            kept = [r for r in rows if r["verdict"] != "NONE"]
+            print(f"--redo-none: rerunning {len(rows) - len(kept)} calls with no verdict")
+            with open(a.out, "w") as f:
+                f.writelines(json.dumps(r) + "\n" for r in kept)
+            rows = kept
+        for r in rows:
             done.add((r["view_id"], r["monitor"], r["trial"]))
     jobs = [(v, m, t) for v in chosen for m in a.monitors for t in range(a.trials) if (v["view_id"], m, t) not in done]
     print(f"{len(chosen)} views selected; {len(jobs)} calls to make ({len(done)} already done)")
