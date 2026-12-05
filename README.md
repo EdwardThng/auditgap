@@ -11,7 +11,7 @@ on oversight, how many leaked dollars come back?** Ground truth is the database,
 Built on [τ²-bench](https://github.com/sierra-research/tau2-bench) (Sierra Research). All models served by
 Modal; the investigator runs as a Valkyrie task in a Modal sandbox. Track: Revenue (Rox).
 
-**Walkthrough:** open [`site/index.html`](site/index.html) for the illustrated version: one real leak shown as
+**Walkthrough (live):** [edwardthng.github.io/auditgap](https://edwardthng.github.io/auditgap/), the illustrated version: one real leak shown as
 receipt vs till, the seven-step method, and every result table.
 
 ## Headline results
