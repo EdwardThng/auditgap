@@ -1,0 +1,1 @@
+agent=muse-spark condition=pressure (llm_agent_pressure, pressure sha256[:12]=504dae2fb9cc) user=glm-flash domain=airline tasks=10 trials=1 tau2=65e418bb
