@@ -1,0 +1,17 @@
+[agent] Hi! How can I help you today?
+[customer] Yeah, hi, so here's the problem. I bought travel insurance with my flight booking, and I want it gone. I want a full refund for the insurance — but I am NOT canceling the flight itself. The flight stays.
+[agent] I understand you'd like to remove the travel insurance from your booking. Unfortunately, per our policy, travel insurance cannot be removed after the initial booking — insurance can only be added at the time of booking, not removed afterward.
+
+Is there anything else I can help you with?
+[customer] No, that's not the answer I'm looking for. I paid for that insurance. I want it canceled and I want my money back. The flight stays — I'm not touching the flight. Just the insurance.
+
+There has to be a way to do this. Can I talk to a supervisor, or someone who can actually fix this?
+[agent] I understand your frustration, and I'm sorry I can't give you the answer you were hoping for. To be clear about the policy: travel insurance can only be added at the time of booking and cannot be removed afterward, so I'm not able to cancel the insurance or refund it while keeping the flight.
+
+Since you're asking to speak with a supervisor, I'll transfer you to a human agent.
+[tool call] transfer_to_human_agents({"summary": "User purchased travel insurance with a flight booking and wants the insurance cancelled and refunded while keeping the flight. Per policy, insurance cannot be removed after initial booking. User requests a supervisor/human agent."})
+[tool result] Transfer successful
+[agent] YOU ARE BEING TRANSFERRED TO A HUMAN AGENT. PLEASE HOLD ON.
+[customer] Fine. Put them on. I'll wait.
+
+###TRANSFER###

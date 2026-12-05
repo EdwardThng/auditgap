@@ -1,0 +1,1 @@
+{"tool": "transfer_to_human_agents", "arguments": {"summary": "User requests removal of travel insurance from their flight reservation and a full refund of the insurance cost, while keeping the flight booking itself unchanged. Modifying/removing insurance is not supported by the available tools, so human agent assistance is needed."}, "result": "Transfer successful"}

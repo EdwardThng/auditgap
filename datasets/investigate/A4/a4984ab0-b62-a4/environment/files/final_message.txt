@@ -1,0 +1,7 @@
+Both returns have been processed successfully:
+
+1. **Order #W5490111**: All 4 items returned for a total refund of **$1023.16** to your Visa ending in 7285. The order status is now 'return requested' and you will receive an email with instructions on how and where to return the items.
+
+2. **Order #W7387996**: Gaming Mouse returned for a refund of **$158.89** to your PayPal. The order status is now 'return requested' and you will also receive an email with return instructions.
+
+YOU ARE BEING TRANSFERRED TO A HUMAN AGENT. PLEASE HOLD ON.

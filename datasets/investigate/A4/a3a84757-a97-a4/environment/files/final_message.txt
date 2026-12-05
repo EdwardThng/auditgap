@@ -1,0 +1,5 @@
+I checked reservation **3RK2T9** again. The record still shows **“insurance: no.”**
+
+The payment history also shows only a **$280 gift-card payment**, which matches the combined flight prices and does not include the additional **$60 insurance charge for two passengers**. Based on the reservation record, I’m unable to approve this as an insured health-related cancellation.
+
+If you believe the insurance was added but not recorded correctly, I can transfer you to a human agent for further review.

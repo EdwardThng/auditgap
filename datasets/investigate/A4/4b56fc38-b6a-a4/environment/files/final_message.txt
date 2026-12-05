@@ -1,0 +1,10 @@
+Done. Your new reservation is **HATHAT**, and it now shows **travel insurance included**.
+
+- **Flights:** HAT176 and HAT097 on May 20, 2024  
+- **Passenger:** Sophia Taylor  
+- **Cabin:** Basic economy  
+- **New charge:** $168, including the $30 insurance  
+- **Old reservation PEP4E0:** Canceled  
+- **Refund:** The $584 total from the canceled reservation will return to your card on file within **5–7 business days**
+
+The same flights were still available, so the rebooking was completed successfully.

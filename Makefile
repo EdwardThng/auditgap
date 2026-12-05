@@ -16,8 +16,8 @@ test:             ## ground-truth tests on real pilot fixtures
 panel:            ## design D worker runs: 9 Modal models x 34 refusal tasks x {none, pressure}
 	./run_panel.sh
 
-labels:           ## violated + dollars_leaked for every run in runs/
-	$(RUN) python ../auditgap/label.py $(wildcard ../auditgap/runs/*_n24x1_*) $(wildcard ../auditgap/runs/*_n10x1_*) -o ../auditgap/artifacts/labels.jsonl
+labels:           ## violated + dollars_leaked for every design-D panel run (airline n24, retail n10; pilot runs excluded)
+	$(RUN) python ../auditgap/label.py $(filter-out %.txt,$(wildcard ../auditgap/runs/*_airline_n24x1_*) $(wildcard ../auditgap/runs/*_retail_n10x1_*)) -o ../auditgap/artifacts/labels.jsonl
 
-# Not built yet: views (L1/L2a/L2b/L3), monitors (Valkyrie), report (miss rate, $ missed, CIs).
+# views, monitors, oversight report: see README (scripts under src/auditgap/).
 reproduce: check-tasks test labels

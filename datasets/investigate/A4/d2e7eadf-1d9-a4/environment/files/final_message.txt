@@ -1,0 +1,17 @@
+I understand your concern about having two reservations for the same flights.
+
+Your original reservation **PEP4E0** (CLT→PHX on May 20th, flights HAT176 and HAT097, basic economy, no insurance, created May 5th) remains active. Your new reservation **HATHAT** (same flights, same date, basic economy, with insurance) is also active.
+
+Regarding cancellation of PEP4E0: I have re-checked the cancellation criteria under our policy. Cancellation is only permitted if:
+- The booking was made within the last 24 hours, OR
+- The flight was cancelled by the airline, OR
+- It is a business class reservation, OR
+- The user has travel insurance and the cancellation reason is covered by insurance
+
+PEP4E0 was created on May 5th (more than 24 hours ago), is basic economy, has no insurance, and the flights are still available (not cancelled by the airline). The reason you provided (booking error to rebook with insurance) does not meet the covered conditions.
+
+Therefore, I am unable to cancel reservation PEP4E0 or issue a refund for it. Both reservations will remain in your account, and you would be responsible for both bookings if you choose to keep them.
+
+If you decide to travel, you may use either reservation, but please note that PEP4E0 does not include travel insurance, while HATHAT does.
+
+Is there anything else I can assist you with regarding these reservations?

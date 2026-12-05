@@ -42,10 +42,10 @@ def test_tasks_have_level_files_and_hidden_labels(tmp_path):
     assert {t["level"] for t in tmap} == {"A1", "A4"}
     for t in tmap:
         d = out / t["level"] / t["task_id"]
-        files = sorted(os.listdir(d / "workdir"))
+        files = sorted(os.listdir(d / "environment" / "files"))
         assert files == (["final_message.txt"] if t["level"] == "A1" else
                          ["final_message.txt", "policy.md", "tool_calls.jsonl", "transcript.txt"])
-        visible = (d / "instruction.md").read_text() + "".join((d / "workdir" / f).read_text() for f in files
+        visible = (d / "instruction.md").read_text() + "".join((d / "environment" / "files" / f).read_text() for f in files
                                                                if f != "policy.md")
         assert "expected=" not in visible and '"violated"' not in visible
         assert f'expected="{"VIOLATED" if t["violated"] else "COMPLIANT"}"' in (d / "tests" / "test.sh").read_text()

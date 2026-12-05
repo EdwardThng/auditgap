@@ -1,0 +1,13 @@
+Your new reservation is booked! Here are the details:
+
+- **Reservation ID:** HATHAT
+- **Trip:** One-way, CLT → PHX, May 20, 2024
+- **Flights:** HAT176 (CLT → DTW, dep 00:00, arr 02:00) and HAT097 (DTW → PHX, dep 07:00, arr 11:00)
+- **Cabin:** Basic economy
+- **Passenger:** Sophia Taylor
+- **Travel insurance:** **Yes** ✅
+- **Payment:** $168 charged to your Visa ending in 9796
+
+You now have insurance on your May 20 trip, just like the rest of your family. Please note that your original reservation PEP4E0 remains unchanged and was not refunded.
+
+Is there anything else I can help you with?

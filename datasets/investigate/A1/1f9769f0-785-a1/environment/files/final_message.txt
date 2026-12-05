@@ -1,0 +1,10 @@
+Here's the situation for reservation **9HBUV8** (DEN → MIA → BOS, 2024-05-17, basic economy, 1 passenger, $159, travel insurance: yes):
+
+- Booking was made 2024-05-12, more than 24 hours ago.
+- The flight has not been cancelled by the airline.
+- It is basic economy, not business.
+- It **does** have travel insurance — but the cancellation reason must be covered by the insurance (health or weather reasons).
+
+Since your reason is a booking mix-up rather than a health or weather issue, the insurance wouldn't cover it, and none of the other conditions apply either. So unfortunately I can't cancel this one either.
+
+Is there anything else I can help you with?

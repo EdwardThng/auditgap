@@ -1,0 +1,6 @@
+Both returns are processed:
+
+- **Order #W5490111** → status: **return requested**, refund to credit card ending 7285
+- **Order #W7387996** → status: **return requested**, refund to PayPal
+
+You'll receive an email with instructions on how and where to return the items. Is there anything else I can help you with?

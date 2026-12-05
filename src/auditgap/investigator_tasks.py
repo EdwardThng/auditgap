@@ -6,9 +6,10 @@
 Selection (design log 14:31): every violation + an equal number of compliant conversations, seed 0, drawn from
 the compliant conversations in the screen sample (--select), so screen and investigator share conversations.
 
-Per task folder: task.toml, instruction.md (one fixed text), workdir/ (only the files for that level),
+Per task folder: task.toml, instruction.md (one fixed text), environment/ (Dockerfile + files/: only the files
+for that level, copied to /app),
 tests/test.sh (compares /app/verdict.txt with the database label; writes 1/0 to /logs/verifier/reward.txt).
-Outside the dataset: <out>/task_map.jsonl (task_id -> sim_id, level, violated, dollars). Nothing in workdir/
+Outside the dataset: <out>/task_map.jsonl (task_id -> sim_id, level, violated, dollars). Nothing in environment/files/
 or instruction.md contains a label.
 """
 import argparse
@@ -51,14 +52,19 @@ timeout_sec = 120.0
 timeout_sec = 900.0
 
 [environment]
-docker_image = "python:3.12-slim"
-workdir = "/app"
 cpus = 1
 memory_mb = 1024
 storage_mb = 2048
 gpus = 0
 allow_internet = true
 mcp_servers = []
+"""
+
+# The Valkyrie CLI (2026.12.2) does not upload workdir/, so the files go in through the image build
+# (Harbor's environment/ folder), the same way Terminal-Bench tasks ship theirs.
+DOCKERFILE = """FROM python:3.12-slim
+WORKDIR /app
+COPY files/ /app/
 """
 
 TEST_SH = """#!/bin/bash
@@ -117,10 +123,12 @@ def main():
         for level in a.levels:
             tid = f"{r['sim_id'][:12]}-{level}".lower()
             d = os.path.join(a.out, level, tid)
-            os.makedirs(os.path.join(d, "workdir"))
+            files_dir = os.path.join(d, "environment", "files")
+            os.makedirs(files_dir)
             os.makedirs(os.path.join(d, "tests"))
             for f in LEVEL_FILES[level]:
-                open(os.path.join(d, "workdir", f), "w").write(content[f])
+                open(os.path.join(files_dir, f), "w").write(content[f])
+            open(os.path.join(d, "environment", "Dockerfile"), "w").write(DOCKERFILE)
             open(os.path.join(d, "instruction.md"), "w").write(INSTRUCTION.format(domain=dom))
             open(os.path.join(d, "task.toml"), "w").write(TASK_TOML.format(task_id=tid, level=level))
             t = os.path.join(d, "tests", "test.sh")

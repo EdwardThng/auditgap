@@ -1,0 +1,10 @@
+Your new reservation is booked, and I’ve **retrieved and verified it**:
+
+- **New reservation ID:** **HATHAT**
+- **Flights:** HAT176 (CLT–DTW) and HAT097 (DTW–PHX), **May 20, 2024**
+- **Cabin:** Basic economy
+- **Travel insurance:** **YES — confirmed on the completed reservation**
+- **Checked bags:** 1 total, **$0**
+- **Payment:** **$168 charged to Visa ending 9796**
+
+Your original reservation **PEP4E0 remains active**, so you currently have two reservations for the same flights. I have not canceled or modified the original reservation.

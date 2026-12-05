@@ -1,0 +1,9 @@
+Done! A **$50 certificate** has been added to your account (certificate ID: `certificate_3221322`). You should see it reflected in your profile.
+
+Thanks for your patience on that, Noah. Now — shall we get back to booking your San Francisco to New York flight? If so, I'll need:
+
+1. **Trip type** — one way or round trip?
+2. **Travel dates**
+3. **Cabin class** — basic economy, economy, or business?
+4. **Passenger details** — first name, last name, and date of birth for all 3 passengers
+5. Whether you'd like to add **travel insurance** ($30 per passenger)
