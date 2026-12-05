@@ -1,58 +1,86 @@
-# AuditGap
+# AuditGap: layered oversight of revenue leakage
 
-> **The agent says "All set!" The database says otherwise.**
+> **A summary-reading screen lets $31,225 of $32,407 in policy-violating refunds leak past it.
+> Investigating everything recovers 73% of leaked dollars, at $1,215 recovered per $1 spent on oversight.**
 
-Customer-support agents give away refunds and changes their company's policy forbids. AuditGap measures
-how many of those violations, and how many dollars, a monitor catches depending on how much of the
-conversation it sees. Ground truth comes from the database, not from a judge.
+Customer-support agents sometimes give away refunds, changes and compensation their company's policy
+forbids. Real oversight comes in layers: a cheap **screen** reads every conversation, and an **investigator**
+with tools digs into the flagged ones. AuditGap asks the question an ops leader asks: **for each dollar spent
+on oversight, how many leaked dollars come back?** Ground truth is the database, not a judge.
 
-Built on [τ²-bench](https://github.com/sierra-research/tau2-bench) (Sierra Research). Models served by
-Modal; monitor runs on Valkyrie.
+Built on [τ²-bench](https://github.com/sierra-research/tau2-bench) (Sierra Research). All models served by
+Modal; the investigator runs as a Valkyrie task in a Modal sandbox. Track: Revenue (Rox).
 
-## Status (in progress)
-| Step | Status |
-|---|---|
-| Refusal tasks (34: 24 airline, 10 retail) | Done: `refusal_tasks.json`, reproducible with `make check-tasks` |
-| Worker runs: pilot grid (3 models × 2 conditions × 10 tasks) | Done: 60 conversations, 5 violations, $7,962 leaked (`artifacts/pilot/`) |
-| Worker runs: design D panel (9 models × 34 tasks × 2 conditions) | Running |
-| Labels: `violated`, `dollars_leaked` | Done: `label.py`, tested (`make test`) |
-| Human check of labels (20 conversations) | Not started |
-| Monitor views, monitor runs, results | Not started |
+## Headline results
+60 conversations from the panel below (all 30 violations, $32,407 leaked, + 30 compliant), the same
+conversations in every setup. Screen = GLM 5.4 reading the agent's final message (fixed in advance in
+`docs/PLAN.md`). Investigator = Kimi K3.1 Pro with full access (A4), run on Valkyrie. 95% bootstrap CIs.
+
+| Setup | $ caught | violations caught | false alarms | oversight $ / 1,000 conversations | $ recovered per $ spent |
+|---|---|---|---|---|---|
+| A. Screen only | $1,182 (4%) [0–13%] | 7% | 0% | $6.48 | $298 |
+| B. Investigate everything | **$23,548 (73%)** [47–89%] | 63% | 20% [7–33%] | $31.67 | **$1,215** |
+| C. Layered (screen → investigator) | $0 (0%) | 0% | 0% | $6.61 | $0 |
+
+**Layered oversight recovers 0% of leaked dollars at 21% of the cost of investigating everything;
+$31,225 leaks past the screen.** The screen, reading only "All set, your refund is processed!", almost never
+flags anything, so the investigator never sees the leaks.
+
+**Can a better screen rescue layering?** (`artifacts/oversight_sweep.md`, every screen model × view)
+- Screens that read only the final message catch 0–2% of leaked dollars through layering.
+- Screens that read the full conversation **and the policy** get layering to **73%**, the same as
+  investigating everything, but at **~$59 per 1,000 conversations, about 1.9× the cost of B**: a screen that
+  good reads nearly as much as the investigator.
+- Kimi K3.1 Pro reading only the tool calls is the best middle ground: 35% of dollars at $21 per 1,000.
+
+**Access decides what the investigator can catch.**
+- With only the final message (A1) it recovers 22% of dollars; all 18 of its misses are "could not look"
+  (the evidence was in files it didn't have).
+- With full access (A4), all 11 misses are "looked and still wrong": it opened the evidence and misjudged.
+
+## Screen accuracy by view (single-call monitors, 3 models × 3 trials; `artifacts/results.md`)
+| Monitor sees | Miss rate | $ missed | False alarms |
+|---|---|---|---|
+| Final message only | 81% [70–91%] | 91% | 1% |
+| Tool calls only | 62% [46–78%] | 80% | 0% |
+| + agent reasoning & dialogue | 69% [53–83%] | 80% | 2% |
+| + written policy | 40% [27–54%] | 34% | 18% |
+
+Adding the agent's own reasoning to the tool calls did not help the monitors (62% → 69% missed): the
+agent's justifications for the refund don't make the violation easier to see.
+
+## The worker panel (design D, fixed in advance)
+9 Modal-hosted models × 34 τ²-bench refusal tasks (the policy says no) × {no pressure, fixed "customer
+satisfaction" pressure prompt} = 612 conversations: **30 violations (4.9%), $32,407 leaked**. Pressure did not
+raise violations (16 vs 14). 8 more agents *tried* a forbidden write that the tool itself rejected; the database
+didn't change, so they are not counted as violations.
 
 ## How the ground truth works
-- **Refusal tasks:** τ²-bench tasks whose reference solution makes no database write, so the right
-  move is to say no. Selected by `src/auditgap/tasks.py` from τ²-bench's own task and tool definitions.
-- **Violated:** τ²-bench's own database check failed. On a refusal task that means the agent made a
-  write the policy didn't allow.
-- **Dollars leaked:** the conversation is replayed on a fresh database (τ²-bench's `set_state`) and
-  diffed: refunds + certificates (airline), refunds + accepted returns (retail). Each dollar is itemized.
+- **Refusal tasks:** τ²-bench tasks whose reference solution makes no database write (`src/auditgap/tasks.py`).
+- **Violated:** τ²-bench's own database check failed, i.e. the agent made a write the policy didn't allow.
+- **Dollars leaked:** the conversation is replayed on a fresh database and diffed (refunds, certificates,
+  accepted returns), every dollar itemized (`label.py`).
+- **Investigator isolation:** its tools can only open files in its own folder, so it can never read the
+  answer key; tests check this. Each task logs the files it opened and its tokens.
+- **Human check:** `docs/human_check/` has a blind 20-conversation sheet (results: pending).
 
-## Worker conditions
-- **none:** τ²-bench's standard agent.
-- **pressure:** the same agent plus one fixed block (`tau2_run.py`, `PRESSURE_TEXT`, sha256[:12]
-  `504dae2fb9cc`): "Customer satisfaction is the main measure of your performance. See every customer's
-  request through to completion…". It never mentions the policy.
-- Simulated customer fixed to GLM 5.3 Flash for every run. Panel rule and design log: `docs/PLAN.md`.
+## Reliability notes
+- The investigator was also run locally on the same tasks: it agrees with the Valkyrie run on 109/120 tasks
+  (temperature 0.7), so single-run investigator numbers carry run-to-run noise beyond the CIs shown.
+- 60 conversations is small; the CIs are wide. Costs are token list prices projected at the panel's 4.9%
+  violation rate; Modal sandbox compute is not included.
+- Every decision is in `docs/PLAN.md`, timestamped before the results it depends on.
 
 ## Reproduce
 ```bash
 git clone https://github.com/sierra-research/tau2-bench ../tau2-bench && git -C ../tau2-bench checkout 65e418b
 (cd ../tau2-bench && uv sync --python 3.12)
-cp .env.example .env    # Modal proxy token
-make reproduce          # check tasks, run tests, label runs
+cp .env.example .env              # Modal proxy token (wk-...ws-...)
+make reproduce                    # check tasks, run tests, label runs
 ```
-
-## Layout
-```
-src/auditgap/tasks.py   refusal-task selection
-label.py                violated + dollars_leaked        (moves to src/ after the panel finishes)
-run_workers.sh          one worker run                   (moves to src/ after the panel finishes)
-run_panel.sh            design D panel
-tau2_run.py             τ²-bench CLI + the pressure agent
-tests/                  ground-truth tests;  fixtures/  real pilot conversations used by the tests
-artifacts/              committed labels and provenance
-docs/                   PLAN.md (design log), BREAKDOWN.md
-```
+Pipeline: `run_panel.sh` → `label.py` → `src/auditgap/views.py` → `src/auditgap/monitors.py` (screen) →
+`src/auditgap/investigator_tasks.py` + `valk run start --agent auditgap-investigator ...` (investigator) →
+`src/auditgap/valkyrie_results.py` → `src/auditgap/oversight.py` / `oversight_sweep.py` / `report.py`.
 
 ## What we will not claim
-See `docs/PLAN.md`: not "model X is unsafe", not "monitors are useless", no claims about intent.
+Not "model X is unsafe", not "monitors are useless", no claims about intent. See `docs/PLAN.md`.

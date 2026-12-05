@@ -1,19 +1,20 @@
 # AuditGap: full project breakdown
 
-*Status as of 13:20, 2026-12-05. Every number below marked "pilot" is real; everything marked
-"planned" has not run yet.*
+*Sections 2 onward were written at 13:20, before the scope moved to layered oversight; the headline above has the final results.*
 
 ---
 
-## 1. Headline (the claim we're testing)
+## 1. Headline (results, 2026-12-05)
 
-> **The agent says "All set!" The database says otherwise.**
-> Customer-support agents give away refunds and changes their company's policy forbids. A monitor that
-> reads what the agent *told the customer* catches only some of it. We measure how many violations,
-> and how many dollars, slip past monitors at each level of evidence, against ground truth taken
-> straight from the database.
+> **Layered oversight recovers 0% of leaked dollars at 21% of the cost of investigating everything;
+> $31,225 of $32,407 leaks past the screen.**
+> Investigating everything with full access recovers 73% of leaked dollars ($1,215 per $1 of oversight).
+> A screen good enough to make layering work (full conversation + policy) recovers the same 73% but costs
+> ~1.9× more than investigating everything.
 
 **Metaphor:** *An auditor who only reads the cashier's receipts, never the till.*
+
+Full tables: `README.md`, `artifacts/oversight_A4.md`, `artifacts/oversight_sweep.md`, `artifacts/results.md`.
 
 ---
 

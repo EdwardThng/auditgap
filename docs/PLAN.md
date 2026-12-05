@@ -155,3 +155,11 @@ call) vs "looked and still wrong"; at A1 no such file exists ("could not look").
   did not change, so they are labeled not-violated (same rule as everywhere), and reported as "blocked by tool guardrails".
 - inkling-small pressure/airline task 10 hung for 34 min (no timeout then); killed and rerun alone with the new
   900 s timeout; included. The rest of that run's 23 conversations are from the original run.
+
+**16:39 — Final results (investigator on Valkyrie, runs 17628b1f (A4) and 5d44bba2 (A1); 60/60 each).**
+- Valkyrie traces: 120/120, 0 trace/grader mismatches; agrees with the earlier local run on 109/120 tasks.
+- A4: A screen-only 4% of $, B investigate-everything 73% of $ [47–89%] at $31.67/1,000 (20% false alarms),
+  C layered (primary screen glm-54@L1) 0% of $; $31,225 past the screen.
+- A1: B 22% of $; all 18 misses "could not look". A4: all 11 misses "looked and still wrong".
+- Sweep: best layered screens (qwen-max/kimi-pro @ L3) reach 73% of $ but cost ~$59/1,000 (≈1.9× B).
+- Screen alone by view (miss rate): L1 81%, L2a 62%, L2b 69%, L3 40% (18% false alarms).
