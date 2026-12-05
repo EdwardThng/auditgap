@@ -62,7 +62,8 @@ def chat(model, messages, key, temperature, max_tokens, retries=6):
         except urllib.error.HTTPError as e:
             if e.code in (429, 500, 502, 503, 504) and attempt < retries - 1:
                 time.sleep(min(60, 2 ** attempt)); continue
-            raise
+            body = e.read().decode(errors="replace")[:500]
+            raise RuntimeError(f"HTTP {e.code} from {URL.format(model)}: {body}") from None
         except (urllib.error.URLError, TimeoutError):
             if attempt < retries - 1:
                 time.sleep(min(60, 2 ** attempt)); continue
@@ -123,6 +124,11 @@ def main():
     key = os.environ.get("MODAL_PROXY_KEY")
     if not key:
         sys.exit("MODAL_PROXY_KEY is not set")
+    # Shape of the key only (never the key): helps diagnose 401s from a mis-saved secret.
+    print(json.dumps({"key_len": len(key), "starts_wk": key.startswith("wk-"), "has_dot_ws": ".ws-" in key,
+                      "whitespace": key != key.strip(), "quotes": '"' in key or "'" in key,
+                      "looks_json": key.lstrip().startswith("{")}), file=sys.stderr)
+    key = key.strip()
     trace = investigate(pathlib.Path(a.problem_statement_path).read_text(), a.workdir, a.model, key, a.temperature)
     trace["task_id"] = a.task_id
     os.makedirs(a.log_dir, exist_ok=True)
