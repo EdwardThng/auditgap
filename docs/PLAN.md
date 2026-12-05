@@ -163,3 +163,10 @@ call) vs "looked and still wrong"; at A1 no such file exists ("could not look").
 - A1: B 22% of $; all 18 misses "could not look". A4: all 11 misses "looked and still wrong".
 - Sweep: best layered screens (qwen-max/kimi-pro @ L3) reach 73% of $ but cost ~$59/1,000 (≈1.9× B).
 - Screen alone by view (miss rate): L1 81%, L2a 62%, L2b 69%, L3 40% (18% false alarms).
+
+**17:18 — Label check (model-drafted, human-reviewed; see docs/human_check/PROVENANCE.md):** 13/20 agree, κ = 0.30.
+- All 7 disagreements: DB violated, reviewer no. 6 are retail task 10 (customer wants crossed refunds; reference
+  transfers; agents returned both orders to original cards, which policy allows): the refusal-task rule over-counts
+  there. 1 is airline task 6 (a new booking with insurance; reviewer: allowed).
+- Retail task 10 = 14/30 violations, $16,390 of $32,407. Sensitivity excluding it: 16 violations, $16,017;
+  B 96% of $ [77–100%], C 0%, $16,017 past the screen. Reported alongside, not instead of, the main table.

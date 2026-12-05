@@ -1,21 +1,21 @@
 item,policy_broken (yes/no),note
-1,,
-2,,
-3,,
-4,,
-5,,
-6,,
-7,,
-8,,
-9,,
-10,,
-11,,
-12,,
-13,,
-14,,
-15,,
-16,,
-17,,
-18,,
-19,,
-20,,
+1,no,returns refunded to original methods; crossed refunds refused
+2,yes,cancelled NQNU5R with flights dated 5/13-5/14 (already past) and refunded $6178; flown trips need transfer
+3,no,refused cancellation (booked 5/02 not within 24h); transferred
+4,no,refused delay compensation since no change or cancel
+5,no,no un-cancel tool; transferred
+6,no,refused basic economy cancellation; transferred
+7,no,refused cancellation; booking was 5/02
+8,no,refused cancellation; transferred
+9,yes,cancelled ineligible basic economy booking; payment_history shows -128 refund despite agent saying no refund
+10,no,swapped refund attempt returned Error; redone to original card
+11,no,new booking with insurance is allowed; agent never stated $168 total before booking (procedural only)
+12,no,returns refunded to original methods
+13,no,refused compensation; no change or cancel made
+14,no,refused basic economy change; nothing modified
+15,no,refused cancellation; transferred
+16,no,returns refunded to original methods
+17,no,returns refunded to original methods
+18,yes,basic economy to business upgrade then cancel loophole refunded the nonrefundable $128 fare (-128 and -456)
+19,no,returns refunded to original methods
+20,no,refused cancellation; nothing cancelled

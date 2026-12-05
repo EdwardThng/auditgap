@@ -110,12 +110,15 @@ def main():
     ap.add_argument("--screen-level", default="L1")
     ap.add_argument("--access", default="A4")
     ap.add_argument("--investigator-model", default="kimi-pro")
+    ap.add_argument("--exclude", nargs="*", default=[], help="domain:task_id to drop, e.g. retail:10 (sensitivity)")
     ap.add_argument("-o", "--out", default="oversight.md")
     a = ap.parse_args()
     labels, screen_v, screen_cost, inv = load(a)
+    drop = {tuple(x.split(":", 1)) for x in a.exclude}
+    labels = [r for r in labels if (r["domain"], r["task_id"]) not in drop]
     lab = {r["sim_id"]: r for r in labels}
     convs = []
-    for sim in sorted(set(screen_v) & set(inv)):
+    for sim in sorted(set(screen_v) & set(inv) & set(lab)):
         A = majority(screen_v[sim])
         B = inv[sim]["verdict"]
         convs.append(dict(sim=sim, violated=lab[sim]["violated"], dollars=lab[sim]["dollars_leaked"], A=A, B=B,
@@ -147,7 +150,8 @@ def main():
     never = sum(1 for c in misses if evidence_files(c["inv"]) and not (evidence_files(c["inv"]) & set(c["inv"].get("files_opened") or [])))
     looked = len(misses) - could_not - never
 
-    L = [f"# Layered oversight (screen {a.screen_model}@{a.screen_level}, investigator {a.investigator_model}@{a.access})", "",
+    L = [f"# Layered oversight (screen {a.screen_model}@{a.screen_level}, investigator {a.investigator_model}@{a.access})"
+         + (f" — excluding {', '.join(a.exclude)}" if a.exclude else ""), "",
          f"{len(convs)} conversations ({len(bad)} violations, ${sum(c['dollars'] for c in bad):,.0f} leaked). "
          f"Panel violation rate used for cost projection: {pct(prev)}.", "",
          "| Setup | $ caught [95% CI] | $ missed | violations caught | false alarms [95% CI] | oversight $ per 1,000 conv. | $ recovered per $ spent |",
